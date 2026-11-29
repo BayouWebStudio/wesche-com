@@ -79,8 +79,8 @@
   h1, h2, h3 { font-family: 'Cormorant Garamond', serif; }
 
   /* ── CUSTOM CURSOR ── */
-  .cursor { position: fixed; width: 12px; height: 12px; background: var(--gold); border-radius: 50%; pointer-events: none; z-index: 9999; mix-blend-mode: difference; transition: transform 150ms var(--ease-out); }
-  .cursor-ring { position: fixed; width: 40px; height: 40px; border: 1px solid var(--gold); border-radius: 50%; pointer-events: none; z-index: 9998; mix-blend-mode: difference; transition: transform 250ms var(--ease-out), border-color 250ms var(--ease-out); }
+  .cursor { position: fixed; top: 0; left: 0; opacity: 0; width: 12px; height: 12px; background: var(--gold); border-radius: 50%; pointer-events: none; z-index: 9999; mix-blend-mode: difference; transition: transform 150ms var(--ease-out); }
+  .cursor-ring { position: fixed; top: 0; left: 0; opacity: 0; width: 40px; height: 40px; border: 1px solid var(--gold); border-radius: 50%; pointer-events: none; z-index: 9998; mix-blend-mode: difference; transition: transform 250ms var(--ease-out), border-color 250ms var(--ease-out); }
   @media (max-width: 900px), (pointer: coarse) { .cursor, .cursor-ring { display: none; } body { cursor: auto; } }
 
   /* ── NAV ── */
@@ -1448,7 +1448,7 @@ document.querySelectorAll('.nav-links a').forEach(function (a) {
   var initialized = false;
   document.addEventListener('mousemove', function(e) {
     mx = e.clientX; my = e.clientY;
-    if (!initialized) { cx = mx; cy = my; initialized = true; }
+    if (!initialized) { cx = mx; cy = my; initialized = true; c.style.opacity = 1; r.style.opacity = 1; }
   }, { passive: true });
   function animate() {
     cx += (mx - cx) * 0.25;
